@@ -517,6 +517,94 @@ html[data-motion="calm"] *,html[data-motion="calm"] *::before,html[data-motion="
 .slip:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--edge)}
 .slip-txt{font-family:'Patrick Hand','Segoe Print','Comic Sans MS',cursive;font-size:1.32rem;line-height:1.25;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:6;-webkit-box-orient:vertical;overflow:hidden}
 .slip-foot{margin-top:auto;display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:.8rem;opacity:.85}
+.grip{flex:0 0 auto;cursor:grab;color:var(--muted);display:grid;place-items:center;padding:6px 2px}
+.grip:active{cursor:grabbing}
+.mv{display:flex;flex-direction:column;flex:0 0 auto}
+.mv button{width:24px;height:17px;display:grid;place-items:center;color:var(--muted);border-radius:6px;font-size:.62rem;line-height:1}
+.mv button:hover{background:var(--surface2);color:var(--ink)}
+.dragging{opacity:.4}
+.row.ov-t{box-shadow:0 -5px 0 var(--a2)}
+.row.ov-b{box-shadow:0 5px 0 var(--a2)}
+.wrap.ov-l .tile{box-shadow:-7px 0 0 var(--a2)}
+.wrap.ov-r .tile{box-shadow:7px 0 0 var(--a2)}
+.wrap.ov-in .tile{outline:3px dashed var(--a2);outline-offset:3px}
+.tools .grip{width:28px;height:28px;padding:0;background:var(--surface);border:2px solid var(--edge);border-radius:50%}
+.qsel-lbl{font-weight:700;font-size:.86rem;margin:0 0 5px;display:block}
+
+/* ================= v3: custom controls, drag to reorder, settings ================= */
+[data-theme="night"],[data-theme="ocean"],[data-theme="plum"],[data-theme="espresso"],[data-theme="forest"]{color-scheme:dark}
+::placeholder{color:var(--muted);opacity:.75}
+*{scrollbar-width:thin;scrollbar-color:var(--muted) transparent}
+input[type=number]{-moz-appearance:textfield;appearance:textfield}
+input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+input[type=date]{accent-color:var(--a2)}
+.hint{display:block;color:var(--muted);font-size:.88rem;line-height:1.45}
+
+/* dropdown that replaces the browser's own select */
+.dd{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;text-align:left;padding:11px 14px;border:2px solid var(--edge);border-radius:14px;background:var(--surface);font-weight:500;transition:box-shadow .15s,background .15s}
+.dd span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dd svg{flex:0 0 auto;opacity:.65}
+.dd:hover{background:var(--surface2)}
+.dd[aria-expanded="true"],.dd:focus-visible{box-shadow:4px 4px 0 var(--a1)}
+.ddpop{position:fixed;z-index:200;overflow:auto;background:var(--surface);color:var(--ink);border:2px solid var(--edge);border-radius:16px;box-shadow:5px 5px 0 var(--edge);padding:6px;animation:rise .15s both}
+.ddopt{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;text-align:left;padding:9px 12px;border-radius:10px;font-weight:600;white-space:pre-wrap}
+.ddopt:hover,.ddopt:focus-visible{background:var(--surface2);outline:none}
+.ddopt.on{background:var(--ink);color:var(--bg)}
+[data-style="soft"] .ddpop{box-shadow:var(--sh-door)}
+
+/* tick box and switch */
+.tick{flex:0 0 auto;width:26px;height:26px;border-radius:8px;border:2px solid var(--edge);background:var(--surface);display:grid;place-items:center;color:transparent;transition:.12s}
+.tick:hover{background:var(--surface2)}
+.tick.on,.tick.on:hover{background:var(--a3);color:#231a2e}
+.swt{flex:0 0 auto;width:46px;height:28px;border-radius:99px;border:2px solid var(--edge);background:var(--surface2);position:relative;transition:.15s}
+.swt i{position:absolute;top:2px;left:2px;width:20px;height:20px;border-radius:50%;background:var(--ink);transition:.15s}
+.swt.on{background:var(--a3)}
+.swt.on i{left:20px;background:#231a2e}
+
+/* drag to reorder */
+.grip{touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
+.row .grip,.step .grip{opacity:0;transition:opacity .15s;padding:6px 2px}
+.row .grip{margin:0 -8px 0 -6px}
+.row:hover .grip,.step:hover .grip,.row .grip:focus-visible,.step .grip:focus-visible{opacity:.6}
+@media(hover:none){.row .grip,.step .grip{opacity:.4}}
+[data-dz]{position:relative}
+[data-dz]::after{content:'';position:absolute;pointer-events:none;background:var(--a2);border-radius:4px;opacity:0;z-index:6}
+:is([data-dz=task],[data-dz=step]).dz-before::after{opacity:1;left:0;right:0;top:-9px;height:4px}
+:is([data-dz=task],[data-dz=step]).dz-after::after{opacity:1;left:0;right:0;bottom:-9px;height:4px}
+[data-dz=step].dz-before::after{top:-3px}
+[data-dz=step].dz-after::after{bottom:-3px}
+:is([data-dz=lib],[data-dz=site],[data-dz=cat],[data-dz=idea]).dz-before::after{opacity:1;left:-13px;top:0;bottom:0;width:4px}
+:is([data-dz=lib],[data-dz=site],[data-dz=cat],[data-dz=idea]).dz-after::after{opacity:1;right:-13px;top:0;bottom:0;width:4px}
+.dz-into>.tile{outline:3px dashed var(--a2);outline-offset:3px}
+.dragging{opacity:.3}
+.ghost-drag{position:fixed;z-index:300;pointer-events:none;margin:0!important;opacity:.95;transform:rotate(1.2deg) scale(1.02);box-shadow:6px 8px 0 rgba(0,0,0,.18)}
+body.is-dragging{user-select:none;-webkit-user-select:none}
+body.is-dragging *{cursor:grabbing!important}
+.crumbs a.dropt{outline:3px dashed var(--a2);outline-offset:2px;border-radius:8px}
+.slips .wrap{display:flex}
+.slips .wrap>.slip{flex:1;width:100%}
+
+/* threads: reply circle and log */
+.chk.loop{color:var(--muted)}
+.chk.loop:hover{color:#231a2e}
+.pillbtn.mini{font-size:.8rem;padding:3px 10px;box-shadow:none;white-space:nowrap}
+.logrow{display:flex;align-items:center;gap:12px;padding:8px 0;border-bottom:1.5px dashed rgba(127,127,127,.4)}
+.logrow .lg{flex:1;min-width:0}
+.logrow .lg b{font-weight:600}
+
+/* settings */
+.modal.settings{padding:0;overflow:hidden;display:flex;flex-direction:column;width:min(640px,100%);height:min(700px,92vh)}
+.sethead{display:flex;align-items:center;gap:12px;padding:20px 22px 12px;flex:0 0 auto}
+.sethead h2{margin:0;flex:1;font-size:1.55rem}
+.setbody{padding:6px 22px 26px;overflow:auto;flex:1}
+.setrow{display:flex;align-items:center;gap:14px;width:100%;text-align:left;padding:13px 16px;border-radius:16px;border:2px solid var(--edge);background:var(--surface);margin-bottom:10px;transition:.12s;box-shadow:var(--sh-row)}
+.setrow:hover{transform:translate(-1px,-1px);box-shadow:var(--sh-row-h)}
+.setrow b{font-weight:700;display:block}
+.setrow small{color:var(--muted);display:block;font-size:.86rem;margin-top:1px}
+.setrow svg{margin-left:auto;color:var(--muted);flex:0 0 auto}
+.qline{display:flex;align-items:flex-start;gap:12px;padding:10px 2px;border-bottom:1.5px dashed rgba(127,127,127,.35)}
+.qline .qtxt{flex:1;font-size:.95rem;line-height:1.4;padding-top:2px}
+.qtools{display:flex;justify-content:flex-end;margin-bottom:2px}
 </style>
 </head>
 <body>
@@ -556,7 +644,11 @@ const DEFAULT_PREFS={
   cleanup:'keep',    // 'keep' | '7days'
   reward:'surprise', // 'surprise' | 'choose' | 'favourite' | 'off'
   pool:'all',        // 'all' | 'mine'
-  fav:''             // favourite sticker id
+  fav:'',            // favourite sticker id
+  tsort:'due',       // 'due' | 'mine' (to-do order)
+  lsort:'name',      // 'name' | 'worked' | 'status' | 'mine'
+  q:{todo:'0',lib:'0',idea:'0'},   // index | 'shuffle' | 'custom'
+  qc:{todo:'',lib:'',idea:''}      // your own quotes
 };
 
 function seed(){
@@ -613,6 +705,7 @@ const LEGACY_EMO={"ink-1": "🖋️", "ink-2": "🖊️", "ink-3": "✒️", "in
 function normalize(d){
   d.recent=Array.isArray(d.recent)?d.recent:[];d.ideas=Array.isArray(d.ideas)?d.ideas.filter(i=>i&&i.id&&i.text):[];d.book=Array.isArray(d.book)?d.book:[];d.badges=Array.isArray(d.badges)?d.badges:[];d.mySt=Array.isArray(d.mySt)?d.mySt:[];
   d.look={...DEFAULT_LOOK,...(d.look||{})};d.prefs={...DEFAULT_PREFS,...(d.prefs||{})};
+  d.prefs.q={...DEFAULT_PREFS.q,...d.prefs.q};d.prefs.qc={...DEFAULT_PREFS.qc,...d.prefs.qc};
   const old=d.stickers;
   if(old&&typeof old==='object'){
     (old.custom||[]).forEach(c=>{if(c&&c.id&&c.src&&!d.mySt.some(u=>u.id===c.id))d.mySt.push({id:c.id,url:c.src,name:c.name||'My sticker'})});
@@ -1060,34 +1153,60 @@ function slap(rect,sid){
   document.body.appendChild(d);
   d.animate([{transform:'scale(3.4) rotate(-28deg)',opacity:0},{transform:'scale(.88) rotate(6deg)',opacity:1,offset:.4},{transform:'scale(1.06) rotate(-3deg)',offset:.55},{transform:'scale(1) rotate(0)',opacity:1,offset:.7},{transform:'scale(1) translateY(-10px)',opacity:0}],{duration:1500,easing:'cubic-bezier(.2,.8,.3,1)'}).onfinish=()=>d.remove();
 }
-function logBook(t){
-  S.book=(S.book||[]).filter(b=>b.tid!==t.id);
+/* Every sticker you earn is kept. Reopening or deleting a to-do never takes one away.
+   Marking something done again within 10 minutes (an undo) gives the same sticker back, not a second one. */
+const UNDO_MS=10*60*1000;
+function logBook(t,sid,k){
   const s=site(t.siteId);
-  S.book.unshift({id:uid(),tid:t.id,text:t.text,site:s?s.name:'',color:s?s.color:'#ff7a9c',sid:t.sticker,at:t.doneAt||Date.now()});
+  S.book.unshift({id:uid(),tid:t.id,k:k||'done',text:t.text,site:s?s.name:'',color:s?s.color:'#ff7a9c',sid,at:Date.now()});
   if(S.book.length>1500)S.book.length=1500;
   const n=S.book.length;
   if(MILES.includes(n)&&!(S.badges||[]).some(b=>b.n===n)){
     (S.badges=S.badges||[]).push({n,sid:`g:10.${n%PALS.length}.m${n}.2.0`,at:Date.now()});
     setTimeout(()=>toast(n===1?'First sticker!':n+' stickers. Milestone unlocked'),700);
   }
+  return S.book[0];
 }
-const unlog=t=>{S.book=(S.book||[]).filter(b=>b.tid!==t.id)};
+/* hands out one sticker according to the sticker setting, then calls done(entry) (entry is null when stickers are off) */
+function award(t,r,kind,done){
+  const mode=S.prefs.reward||'surprise';
+  if(mode==='off')return done(null);
+  const give=id=>{const e=logBook(t,id,kind);slap(r,id);done(e)};
+  if(mode==='choose')return openTray('Pick a sticker for this one',give,()=>give(pickSticker()));
+  give(mode==='favourite'&&S.prefs.fav?S.prefs.fav:pickSticker());
+}
 function finishTask(t,el){
   t.status='done';t.doneAt=Date.now();
   const r=el&&el.getBoundingClientRect(),s=site(t.siteId);
   if(r)burst(r.left+r.width/2,r.top+r.height/2,s?s.color:'#ff7a9c');
-  const mode=S.prefs.reward||'surprise';
-  if(mode==='off')return;
-  if(t.sticker){logBook(t);slap(r,t.sticker);return}
-  if(mode==='choose'){
-    openTray('Pick a sticker for this one',id=>{t.sticker=id;logBook(t);slap(r,id);render()},()=>{t.sticker=pickSticker();logBook(t);render()});
-    return;
-  }
-  t.sticker=mode==='favourite'&&S.prefs.fav?S.prefs.fav:pickSticker();
-  logBook(t);slap(r,t.sticker);
+  if((S.prefs.reward||'surprise')==='off')return;
+  const prev=S.book.find(b=>b.tid===t.id&&b.k==='done');
+  if(prev&&Date.now()-prev.at<UNDO_MS){t.sticker=prev.sid;slap(r,prev.sid);return}
+  award(t,r,'done',e=>{if(e)t.sticker=e.sid;render()});
 }
-function reopenTask(t){t.status='todo';t.doneAt=0;unlog(t)}
+function reopenTask(t){t.status='todo';t.doneAt=0;delete t.sticker}
 function setDone(t,on,el){on?finishTask(t,el):reopenTask(t)}
+function swapSticker(t,id){
+  const e=S.book.find(b=>b.tid===t.id&&b.k==='done');
+  if(e)e.sid=id;else logBook(t,id,'done');
+  t.sticker=id;
+}
+/* thread reply: logs it on the to-do (date, sticker, where-we-left-off at that moment), keeps the to-do open, and passes the turn */
+function replyTo(t,el){
+  const r=el&&el.getBoundingClientRect(),s=site(t.siteId);
+  if(r)burst(r.left+r.width/2,r.top+r.height/2,s?s.color:'#ff7a9c');
+  const entry={id:uid(),at:Date.now(),url:t.leftUrl||'',note:t.leftNote||'',sid:''};
+  (t.log=t.log||[]).unshift(entry);
+  if(t.status==='todo'||t.status==='doing')t.status='waiting';
+  save();
+  award(t,r,'reply',e=>{if(e)entry.sid=e.sid;setTimeout(render,700)});
+}
+const isLoop=t=>{
+  if(t.loop!==undefined)return!!t.loop;
+  const s=site(t.siteId),c=s&&s.cats.find(x=>x.id===t.catId);
+  return!!c&&secKey(c.name)==='threads';
+};
+
 function openTray(title,onPick,onSkip){
   document.querySelectorAll('.tray').forEach(x=>{const f=x._skip;x.remove();if(f)f()});
   const tr=document.createElement('div');tr.className='tray';tr._skip=onSkip;let ids=[];
@@ -1132,7 +1251,7 @@ function stickersPage(){
   const wk=bk.filter(b=>b.at>=t0-6*864e5),days=new Set(wk.map(b=>dstr(b.at))).size;
   const todayN=bk.filter(b=>b.at>=t0).length,nextM=MILES.find(m=>m>total);
   const groups=[['Today',bk.filter(b=>b.at>=t0)],['Earlier this week',bk.filter(b=>b.at<t0&&b.at>=t0-6*864e5)],['Earlier',bk.filter(b=>b.at<t0-6*864e5)]].filter(g=>g[1].length);
-  const card=b=>`<div class="scard" style="--c:${b.color}">${stk(b.sid,78)}<b>${esc(b.text)}</b><small>${esc(b.site)}${b.site?' · ':''}${ago(dstr(b.at))}</small></div>`;
+  const card=b=>`<div class="scard" style="--c:${b.color}">${stk(b.sid,78)}<b>${esc(b.text)}</b><small>${b.k==='reply'?'Reply · ':''}${esc(b.site)}${b.site?' · ':''}${ago(dstr(b.at))}</small></div>`;
   const mls=MILES.map(m=>{const ok=total>=m||(S.badges||[]).some(x=>x.n===m);return`<div class="ml ${ok?'':'lock'}">${stk(`g:10.${m%PALS.length}.m${m}.2.0`,62)}<div>${m}</div></div>`}).join('');
   const mine=(S.mySt||[]).map(u=>`<div class="scard mine">${stk('u:'+u.id,72)}<small>${esc(u.name)}</small><button class="ib rm" data-act="rmst" data-id="${u.id}" title="Remove">${IC.x}</button></div>`).join('');
   if(!peek.length)peek=Array.from({length:12},genId);
@@ -1422,7 +1541,7 @@ function ideasPage(){
   const chips=withSite.length>1?`<div class="seg" style="margin-top:18px"><button class="${ideaFilter==='all'?'on':''}" data-act="ideafilter" data-v="all">All</button>${withSite.map(s=>`<button class="${ideaFilter===s.id?'on':''}" data-act="ideafilter" data-v="${s.id}">${esc(s.name)}</button>`).join('')}</div>`:'';
   const slip=i=>{
     const hh=hash(i.id),s=site(i.site);
-    return`<button type="button" class="slip" style="--sc:${JARC[hh%4]};--rot:${((hh>>3)%7-3)*.55}deg" data-act="ideaopen" data-id="${i.id}"><span class="slip-txt">${esc(i.text)}</span><span class="slip-foot">${s?`<span class="pill">${esc(s.name)}</span>`:'<span></span>'}<span>${fmt(dstr(i.at))}</span></span></button>`};
+    return`<div class="wrap" data-dz="idea" data-did="${i.id}"><button type="button" class="slip" style="--sc:${JARC[hh%4]};--rot:${((hh>>3)%7-3)*.55}deg" data-act="ideaopen" data-id="${i.id}"><span class="slip-txt">${esc(i.text)}</span><span class="slip-foot">${s?`<span class="pill">${esc(s.name)}</span>`:'<span></span>'}<span>${fmt(dstr(i.at))}</span></span></button><div class="tools">${GRIPH}</div></div>`};
   const body=`
     <div class="head"><div class="head-main"><div class="head-art" aria-hidden="true">${jarArt(all,'p',112)}</div><div><p class="eyebrow">${all.length?plural(all.length,'idea'):'Nothing yet'}</p><h1>Idea jar</h1></div></div></div>
     <div class="addrow"><input id="ideain" placeholder="Drop an idea in" autocomplete="off"><button class="primary" data-act="ideaadd">Drop it in</button></div>
@@ -1430,6 +1549,7 @@ function ideasPage(){
     ${list.length?`<div class="slips">${list.map(slip).join('')}</div>`:`<div class="empty">${all.length?'No ideas for this one.':'Scenes, plot twists, a line you do not want to lose. Anything goes in.'}</div>`}`;
   return{crumbs:[['Home','#/']],body};
 }
+
 function addIdea(){
   const inp=document.getElementById('ideain');if(!inp)return;
   const v=inp.value.trim();if(!v)return;
@@ -1469,7 +1589,7 @@ function ideaModal(it){
 
 /* ---------- routing & visual state ---------- */
 const parse=()=>location.hash.replace(/^#\/?/,'').split('/').filter(Boolean);
-let filter='active',q='',lastKey=null,lsort='name',lkind='';
+let filter='active',q='',lastKey=null,lsort=(S.prefs&&S.prefs.lsort)||'name',lkind='';
 const app=document.getElementById('app');
 let refocus=null;
 
@@ -1516,15 +1636,14 @@ function render(){
   }
   if(!page){location.hash='#/';return}
   const trail=page.crumbs.length?`<nav class="trail"><a class="back" href="${page.crumbs[page.crumbs.length-1][1]}">${IC.back}Back</a>
-    <div class="crumbs">${page.crumbs.map(([l,h])=>`<a href="${h}">${esc(l)}</a>`).join('<i>/</i>')}</div></nav>`:'';
+    <div class="crumbs">${page.crumbs.map(([l,h,df])=>`<a href="${h}"${df!==undefined?` data-df="${df}"`:''}>${esc(l)}</a>`).join('<i>/</i>')}</div></nav>`:'';
   const fresh=location.hash!==lastKey;lastKey=location.hash;
   const earned=(S.book||[]).length;
   app.innerHTML=`<header class="top">
     <a class="logo" href="#/">${LOGO_MARK}inkwell<span></span></a>
     <div class="top-acts">
       <a class="pillbtn stickerbtn" href="#/stickers" title="Sticker book" aria-label="Sticker book, ${earned} earned">${IC.star}${earned?`<span class="count">${earned}</span>`:''}</a>
-      <button class="pillbtn" data-act="look" title="Customize look & themes" aria-label="Customize look and themes">${IC.palette} <span class="lb">Look</span></button>
-      <button class="txtbtn" data-act="settings">Settings</button>
+      <button class="pillbtn" data-act="settings" title="Settings" aria-label="Settings">${IC.gear} <span class="lb">Settings</span></button>
     </div>
   </header>${trail}<main class="${fresh?'enter':''}">${bannerHtml(!r.length)}${page.body}</main>`;
   if(fresh)window.scrollTo(0,0);
@@ -1557,6 +1676,47 @@ function quickLinks(){
     `<a class="qchip" style="--c:${kindColor(l)}" href="${l.type==='folder'?'#/lib/'+l.id:esc(fixUrl(l.url))}" ${l.type==='folder'?'':'target="_blank" rel="noopener"'} data-lib="${l.id}">${svg(kindOf(l),18)}<span>${esc(l.name)}</span></a>`).join('')}</div></div>`;
 }
 
+const QUOTES={
+ todo:[
+  'Good enough is good enough. We’re not supposed to be perfect.',
+  'You can always edit a bad page. You can’t edit a blank page.',      // Jodi Picoult
+  'Don’t get it right, get it written.',                               // James Thurber
+  'Start where you are. Use what you have. Do what you can.',          // Arthur Ashe
+  'Almost all good writing begins with terrible first efforts.',       // Anne Lamott
+  'The first draft is just you telling yourself the story.'            // Terry Pratchett
+ ],
+ lib:[
+  'People can lose their lives in libraries. They ought to be warned.',
+  'I have always imagined that Paradise will be a kind of library.',   // Jorge Luis Borges
+  'A reader lives a thousand lives before he dies.',                   // George R.R. Martin
+  'Libraries will get you through times of no money better than money will get you through times of no libraries.', // Anne Herbert
+  'So many books, so little time.'                                     // Frank Zappa
+ ],
+ idea:[
+  'An idea that is not dangerous is unworthy of being called an idea at all.', // Oscar Wilde
+  'The best way to have a good idea is to have a lot of ideas.',       // Linus Pauling
+  'Imagination is more important than knowledge.',                     // Albert Einstein
+  'Ideas are like rabbits. You get a couple and learn how to handle them, and pretty soon you have a dozen.', // John Steinbeck
+  'You can’t use up creativity. The more you use, the more you have.'  // Maya Angelou
+ ]
+};
+const QLABEL={todo:'To-dos',lib:'Library',idea:'Idea jar'};
+/* Quotes: tick the ones you want and one is shown per day, shuffled between the ticked ones.
+   Built-in quotes can be unticked but not deleted. Your own can be added (up to QUOTE_MAX per page) and deleted. */
+const QUOTE_MAX=30,QUOTE_LEN=140;
+function quoteList(k){
+  const st=S.quotes[k];
+  return[...QUOTES[k].map((text,i)=>({id:'b'+i,text,own:false})),...st.own.map(o=>({id:o.id,text:o.text,own:true}))];
+}
+function quotesOn(k){
+  const off=new Set(S.quotes[k].off),all=quoteList(k),on=all.filter(x=>!off.has(x.id));
+  return on.length?on:all.slice(0,1);
+}
+function doorQuote(k){
+  const l=quotesOn(k),d=new Date(),n=d.getFullYear()*400+d.getMonth()*31+d.getDate();
+  return l[(n+k.length*7)%l.length].text;
+}
+
 function homePage(){
   const open=S.tasks.filter(isOpen).length,soon=S.tasks.filter(isSoon).length;
   const dt=S.tasks.filter(t=>t.status==='done'&&t.doneAt>=today().getTime()).length;
@@ -1572,31 +1732,45 @@ function homePage(){
   <div class="doors">
     <a class="door" style="--c:var(--a1)" href="#/quests">
       ${d1?`<div class="door-art" aria-hidden="true">${d1}</div>`:''}
-      <div><h2>To-dos</h2><p>Good enough is good enough. We’re not supposed to be perfect.</p></div>
+      <div><h2>To-dos</h2><p>${esc(doorQuote('todo'))}</p></div>
       <div class="foot"><span>${open} open${soon?', '+soon+' due soon':''}${dt?', '+dt+' done today':''}</span><span class="go">${IC.arrow}</span></div>
     </a>
     <a class="door" style="--c:var(--a2)" href="#/lib">
       ${d2?`<div class="door-art" aria-hidden="true">${d2}</div>`:''}
-      <div><h2>Library</h2><p>People can lose their lives in libraries. They ought to be warned.</p></div>
+      <div><h2>Library</h2><p>${esc(doorQuote('lib'))}</p></div>
       <div class="foot"><span>${plural(S.lib.length,'item')}</span><span class="go">${IC.arrow}</span></div>
     </a>
     <a class="door" style="--c:var(--a3)" href="#/ideas">
       ${d1?`<div class="door-art" aria-hidden="true">${jarArt(S.ideas,'h',64)}</div>`:''}
-      <div><h2>Idea jar</h2><p>An idea that is not dangerous is unworthy of being called an idea at all.</p></div>
+      <div><h2>Idea jar</h2><p>${esc(doorQuote('idea'))}</p></div>
       <div class="foot"><span>${S.ideas.length?plural(S.ideas.length,'idea'):'Empty for now'}</span><span class="go">${IC.arrow}</span></div>
     </a>
   </div>${quickLinks()}${recentStickers()}`};
+}
+
+const GRIP='<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><circle cx="9" cy="6" r="1.8"/><circle cx="15" cy="6" r="1.8"/><circle cx="9" cy="12" r="1.8"/><circle cx="15" cy="12" r="1.8"/><circle cx="9" cy="18" r="1.8"/><circle cx="15" cy="18" r="1.8"/></svg>';
+const GRIPH=`<span class="grip" data-grip tabindex="0" role="button" aria-label="Reorder. Drag, or use the arrow keys." title="Drag to reorder">${GRIP}</span>`;
+function moveIn(arr,id,tid,after){
+  const i=arr.findIndex(x=>x.id===id);if(i<0||id===tid)return;
+  const[x]=arr.splice(i,1);let j=arr.findIndex(y=>y.id===tid);if(j<0)j=arr.length;
+  arr.splice(after?j+1:j,0,x);
+}
+/* one-off tidy: re-sorts only the items matching pred, in the slots they already occupy */
+function tidy(list,pred,cmp){
+  const idx=[],items=[];
+  list.forEach((x,i)=>{if(pred(x)){idx.push(i);items.push(x)}});
+  items.sort(cmp);idx.forEach((i,n)=>{list[i]=items[n]});
 }
 
 function sitesPage(){
   const hdrArt=getDoodle('sitesHeader');
   const doors=S.sites.map(s=>{
     const ts=S.tasks.filter(t=>t.siteId===s.id),d=ts.filter(t=>!isOpen(t)).length,o=ts.length-d,soon=ts.filter(isSoon).length;
-    return`<div class="wrap" style="--c:${s.color}"><a class="door" href="#/quests/${s.id}">
+    return`<div class="wrap" style="--c:${s.color}" data-dz="site" data-did="${s.id}"><a class="door" href="#/quests/${s.id}">
       <div class="mono">${esc((s.name[0]||'?').toUpperCase())}</div><h2>${esc(s.name)}</h2>
       <div class="bar"><i style="width:${ts.length?d/ts.length*100:0}%"></i></div>
       <div class="foot"><span>${o} open${soon?', '+soon+' due soon':''}</span><span class="go">${IC.arrow}</span></div></a>
-      <div class="tools"><button class="ib" data-act="editsite" data-id="${s.id}" title="Edit">${IC.pencil}</button></div></div>`}).join('');
+      <div class="tools">${GRIPH}<button class="ib" data-act="editsite" data-id="${s.id}" title="Edit">${IC.pencil}</button></div></div>`}).join('');
   return{crumbs:[['Home','#/']],body:`
     <div class="head"><div class="head-main">${hdrArt?`<div class="head-art" aria-hidden="true">${hdrArt}</div>`:''}<div><p class="eyebrow">To-dos</p><h1>Sites</h1></div></div></div>
     <div class="doors">${doors}<button class="door add" data-act="addsite"><h2>+ Add site</h2></button></div>`};
@@ -1606,8 +1780,8 @@ function sitePage(s){
   const hdrArt=getDoodle('siteDetailHeader');
   const doors=s.cats.map(c=>{
     const ts=S.tasks.filter(t=>t.siteId===s.id&&t.catId===c.id),o=ts.filter(isOpen).length,soon=ts.filter(isSoon).length;
-    return`<a class="door" style="--c:${s.color}" href="#/quests/${s.id}/${c.id}"><div><h2>${esc(c.name)}</h2></div>
-      <div class="foot"><span>${o?o+' open':'All clear'}${soon?', '+soon+' due soon':''}</span><span class="go">${IC.arrow}</span></div></a>`}).join('');
+    return`<div class="wrap" data-dz="cat" data-did="${c.id}"><a class="door" style="--c:${s.color}" href="#/quests/${s.id}/${c.id}"><div><h2>${esc(c.name)}</h2></div>
+      <div class="foot"><span>${o?o+' open':'All clear'}${soon?', '+soon+' due soon':''}</span><span class="go">${IC.arrow}</span></div></a><div class="tools">${GRIPH}</div></div>`}).join('');
   return{crumbs:[['Home','#/'],['Sites','#/quests']],body:`
     <div class="head"><div class="head-main">${hdrArt?`<div class="head-art" aria-hidden="true">${hdrArt}</div>`:''}<div><p class="eyebrow">Site</p><h1>${esc(s.name)}</h1></div></div>
       <div class="acts"><button class="iconbtn" data-act="editsite" data-id="${s.id}" title="Edit site">${IC.pencil}</button></div></div>
@@ -1625,26 +1799,32 @@ function rowLinks(t){
   if(t.url){const k=detectKind(t.url)||'web';out.push(`<a class="rlink" style="--c:${KINDS[k][1]}" href="${esc(fixUrl(t.url))}" target="_blank" rel="noopener" title="${esc(t.url)}">${svg(k,15)}<span>${esc(hostOf(t.url))}</span>${IC.ext}</a>`)}
   return out.length?`<div class="rowlinks">${out.join('')}</div>`:'';
 }
+
+const TF={active:t=>t.status==='todo'||t.status==='doing',waiting:t=>t.status==='waiting',done:t=>t.status==='done'};
+
 function sectionPage(s,c){
   const hdrArt=getDoodle('sec_'+secKey(c.name));
   const all=S.tasks.filter(t=>t.siteId===s.id&&t.catId===c.id);
-  const f={active:t=>t.status==='todo'||t.status==='doing',waiting:t=>t.status==='waiting',done:t=>t.status==='done'}[filter];
-  const ts=all.filter(f).sort((a,b)=>(a.due||'9999').localeCompare(b.due||'9999'));
-  const cnt={active:all.filter(t=>t.status==='todo'||t.status==='doing').length,waiting:all.filter(t=>t.status==='waiting').length,done:all.filter(t=>t.status==='done').length};
+  const ts=all.filter(TF[filter]);
+  const cnt={active:all.filter(TF.active).length,waiting:all.filter(TF.waiting).length,done:all.filter(TF.done).length};
   const seg=[['active','To do'],['waiting','Waiting'],['done','Done']].map(([k,l])=>`<button class="${filter===k?'on':''}" data-act="filter" data-v="${k}">${l} ${cnt[k]}</button>`).join('');
   const rows=ts.map(t=>{
     const di=dueInfo(t),st=t.steps||[],sd=st.filter(x=>x.done).length;
-    return`<div class="row ${t.status==='done'?'isdone':''}" style="--c:${s.color}" data-row="${t.id}">
-      <button class="chk ${t.status==='done'?'on':''}" data-act="toggle" data-id="${t.id}" aria-label="Toggle done">${IC.check}</button>
+    const lp=isLoop(t)&&t.status!=='done',n=(t.log||[]).length;
+    const stat=t.status==='waiting'&&lp?'Their turn':STATUS[t.status];
+    return`<div class="row ${t.status==='done'?'isdone':''}" style="--c:${s.color}" data-row="${t.id}" data-dz="task" data-did="${t.id}">
+      ${GRIPH}
+      <button class="chk ${t.status==='done'?'on':''} ${lp?'loop':''}" data-act="${lp?'reply':'toggle'}" data-id="${t.id}" aria-label="${lp?'I replied. Keeps this open':'Toggle done'}" ${lp?'title="I replied (keeps this open)"':''}>${lp?IC.reply:IC.check}</button>
       <div class="rowbody"><a class="rowmain" href="#/quests/${s.id}/${c.id}/${t.id}"><b>${esc(t.text)}</b>
-        <div class="meta">${t.status==='doing'||t.status==='waiting'?`<span class="pill p-${t.status}">${STATUS[t.status]}</span>`:''}${di?`<span class="pill ${di.cls}">${di.txt}</span>`:''}${st.length?`<span class="pill">${sd}/${st.length} steps</span>`:''}</div>${t.leftNote?`<div class="leftnote">${esc(t.leftNote)}</div>`:''}</a>${rowLinks(t)}</div>
-      ${t.status==='done'&&t.sticker?stk(t.sticker,44):''}<span class="rowgo">${IC.arrow}</span></div>`}).join('');
+        <div class="meta">${t.status==='doing'||t.status==='waiting'?`<span class="pill p-${t.status}">${stat}</span>`:''}${di?`<span class="pill ${di.cls}">${di.txt}</span>`:''}${st.length?`<span class="pill">${sd}/${st.length} steps</span>`:''}${lp&&n?`<span class="pill">${plural(n,'reply').replace('replys','replies')}</span>`:''}</div>${t.leftNote?`<div class="leftnote">${esc(t.leftNote)}</div>`:''}</a>${rowLinks(t)}</div>
+      ${t.status==='done'&&t.sticker?stk(t.sticker,44):''}${lp&&t.status==='waiting'?`<button class="pillbtn mini" data-act="myturn" data-id="${t.id}" title="They replied, so it is your turn again">Their reply's in</button>`:''}<span class="rowgo">${IC.arrow}</span></div>`}).join('');
   const empty={active:'Nothing here yet.',waiting:'Nothing waiting.',done:'Nothing done yet.'}[filter];
   const emptyArt=getDoodle('empty_'+({active:'todo',waiting:'waiting',done:'done'}[filter]));
   return{crumbs:[['Home','#/'],['Sites','#/quests'],[s.name,'#/quests/'+s.id]],body:`
     <div class="head" style="--c:${s.color}"><div class="head-main">${hdrArt?`<div class="head-art" aria-hidden="true">${hdrArt}</div>`:''}<div><p class="eyebrow">${esc(s.name)}</p><h1>${esc(c.name)}</h1></div></div></div>
     <div class="addrow"><input id="qa" placeholder="New to-do" autocomplete="off"><button class="primary" data-act="qadd">Add</button></div>
-    <div class="seg">${seg}</div>
+    <div class="sortrow" style="margin-bottom:0"><div class="seg">${seg}</div>
+      <div class="menuwrap" style="margin-left:auto"><button class="iconbtn" data-act="menu" title="Tidy up" aria-label="Tidy up">${IC.sort}</button><div class="menu" hidden><button data-act="tidytasks">Sort by due date</button></div></div></div>
     <div class="list">${rows||`<div class="empty">${emptyArt}<span>${empty}</span></div>`}</div>`};
 }
 
@@ -1656,12 +1836,15 @@ function taskPage(s,c,t){
   if(t.url)btns+=`<a class="${btns?'ghost':'primary'}" href="${esc(fixUrl(t.url))}" target="_blank" rel="noopener">Open link ${IC.ext}</a>`;
   const info=li?`<div class="fileinfo">${svg(kindOf(li),16)} ${esc(kindName(li))} ${li.status?`<span class="pill p-${li.status}">${LST[li.status]}</span> `:''}${li.note?`<div>${esc(li.note)}</div>`:''}${li.worked?`<div>Worked on ${ago(li.worked)}</div>`:''}</div>`:'';
   const steps=t.steps||[],sd=steps.filter(x=>x.done).length;
-  const done=t.status==='done';
+  const done=t.status==='done',lp=isLoop(t),log=t.log||[];
   const stampArt=getDoodle('taskStamp');
   const flourishArt=getDoodle('taskFlourish');
   const doneCard=done&&(t.sticker||S.prefs.reward!=='off')?`<div class="donecard">${t.sticker?stk(t.sticker,92):''}<div><b>Completed ${ago(dstr(t.doneAt||Date.now()))}</b><small>Nice work.</small><button class="ghost sm" data-act="restick" data-id="${t.id}">${t.sticker?'Change sticker':'Add a sticker'}</button></div></div>`:'';
   const defMin=Number((S.prefs&&S.prefs.timer)||25);
   const timerOpts=[...new Set([15,25,45,defMin])].sort((a,b)=>a-b);
+  const when=at=>new Date(at).toLocaleDateString(undefined,{day:'numeric',month:'short'})+', '+new Date(at).toLocaleTimeString([],{hour:'numeric',minute:'2-digit'});
+  const replies=lp?`<div class="blk"><div class="blk-head"><label>Replies${log.length?`<span class="cnt">${log.length}</span>`:''}</label>${done?'':`<button class="primary sm" data-act="reply" data-id="${t.id}">${IC.reply} I replied</button>`}</div>
+      ${log.length?log.map(e=>`<div class="logrow">${e.sid?stk(e.sid,34):''}<div class="lg"><b>${when(e.at)}</b>${e.note?`<div class="leftnote">${esc(e.note)}</div>`:''}</div>${e.url?`<a class="rlink" style="--c:var(--pop)" href="${esc(fixUrl(e.url))}" target="_blank" rel="noopener">${svg('bookmark',15)}<span>That post</span>${IC.ext}</a>`:''}<button class="stepx" data-act="logdel" data-lid="${e.id}" aria-label="Remove from the log">${IC.x}</button></div>`).join(''):'<span class="hint">Each reply is saved here with a date, a sticker, and whatever is in "Where we left off" at that moment. You can keep editing that without losing the old ones.</span>'}</div>`:'';
   return{crumbs:[['Home','#/'],['Sites','#/quests'],[s.name,'#/quests/'+s.id],[c.name,`#/quests/${s.id}/${c.id}`]],body:`
   <div class="narrow" data-id="${t.id}" style="--c:${s.color}">
     <div class="task-top">
@@ -1670,6 +1853,7 @@ function taskPage(s,c,t){
     </div>
     <input class="title-in" data-f="text" value="${esc(t.text)}" aria-label="Title">
     <div class="blk"><label>Status</label><div class="seg">${ORDER.map(k=>`<button class="${t.status===k?'on':''}" data-act="status" data-v="${k}">${STATUS[k]}</button>`).join('')}</div></div>
+    ${replies}
     <div class="blk"><label>Deadline</label><input type="date" data-f="due" value="${esc(t.due)}" style="max-width:220px"></div>
     <div class="blk"><label>Linked file</label>
       <div class="two"><select data-f="libId">${libOptions().map(o=>`<option value="${esc(o[0])}" ${o[0]===t.libId?'selected':''}>${esc(o[1])}</option>`).join('')}</select>
@@ -1680,7 +1864,7 @@ function taskPage(s,c,t){
       <textarea data-f="leftNote" rows="2" placeholder="Last line, what happens next">${esc(t.leftNote||'')}</textarea></div>
       ${t.leftUrl?`<div class="linkbtns"><a class="ghost sm" href="${esc(fixUrl(t.leftUrl))}" target="_blank" rel="noopener">${svg('bookmark',15)} Pick up here ${IC.ext}</a></div>`:''}</div>
     <div class="blk"><label>Steps${steps.length?`<span class="cnt">${sd}/${steps.length}</span>`:''}</label>
-      ${steps.map(x=>`<div class="step ${x.done?'on':''}" style="--c:${s.color}"><button class="chk sm ${x.done?'on':''}" data-act="steptoggle" data-sid="${x.id}" aria-label="Toggle step">${IC.check}</button><span>${esc(x.text)}</span><button class="stepx" data-act="stepdel" data-sid="${x.id}" aria-label="Remove step">${IC.x}</button></div>`).join('')}
+      ${steps.map(x=>`<div class="step ${x.done?'on':''}" style="--c:${s.color}" data-dz="step" data-did="${x.id}">${GRIPH}<button class="chk sm ${x.done?'on':''}" data-act="steptoggle" data-sid="${x.id}" aria-label="Toggle step">${IC.check}</button><span>${esc(x.text)}</span><button class="stepx" data-act="stepdel" data-sid="${x.id}" aria-label="Remove step">${IC.x}</button></div>`).join('')}
       <input id="stepin" placeholder="Add a step" autocomplete="off"></div>
     <div class="blk"><label>Notes</label><textarea data-f="note" rows="4">${esc(t.note)}</textarea></div>
     <div class="blk">
@@ -1691,6 +1875,7 @@ function taskPage(s,c,t){
     <div class="bigdone"><button class="primary" data-act="finish">${done?'Reopen':'Mark done'}</button></div>
     <details class="more"><summary>More</summary>
       <div class="blk" style="margin-top:16px"><label>Move to section</label><select data-f="catId" style="max-width:300px">${s.cats.map(x=>`<option value="${x.id}" ${x.id===c.id?'selected':''}>${esc(x.name)}</option>`).join('')}</select></div>
+      <div class="blk" style="display:flex;align-items:center;gap:14px"><button type="button" class="swt ${lp?'on':''}" role="switch" aria-checked="${lp}" data-act="loop" aria-label="Ongoing thread"><i></i></button><div><b>Ongoing thread</b><span class="hint">Replying keeps it open, earns a sticker and moves it to Waiting.</span></div></div>
       <button class="ghost danger" data-act="deltask">Delete this to-do</button></details>
   </div>`};
 }
@@ -1703,24 +1888,24 @@ const ago=d=>{if(!d)return'';const n=-daysTo(d);return n<=0?'today':n===1?'yeste
 function libPage(f){
   const hdrArt=getDoodle(f?'libFolder':'libraryHeader');
   const anc=f?ancestry(f.id):[];
-  const crumbs=[['Home','#/'],['Library','#/lib'],...anc.slice(0,-1).map(a=>[a.name,'#/lib/'+a.id])];
+  const crumbs=f?[['Home','#/'],['Library','#/lib',''],...anc.slice(0,-1).map(a=>[a.name,'#/lib/'+a.id,a.id])]:[['Home','#/']];
   const body=`
     <div class="head"><div class="head-main">${hdrArt?`<div class="head-art" aria-hidden="true">${hdrArt}</div>`:''}<div><p class="eyebrow">${f?'Folder':'Library'}</p><h1>${f?esc(f.name):'Library'}</h1>${f&&f.note?`<p class="sub">${esc(f.note)}</p>`:''}</div></div>
       <div class="acts">${f&&f.url?`<a class="ghost sm" href="${esc(fixUrl(f.url))}" target="_blank" rel="noopener">Open on site ${IC.ext}</a>`:''}${f?`<button class="iconbtn" data-act="editlib" data-id="${f.id}" title="Edit folder">${IC.pencil}</button>`:''}
         <div class="menuwrap"><button class="primary sm" data-act="menu">${IC.plus} New</button>
           <div class="menu" hidden><button data-act="addlib" data-t="folder">New folder</button><button data-act="addlib" data-t="file">New file or link</button><button data-act="bulk">Paste several links</button></div></div></div></div>
     <div class="sortrow"><div class="search"><input id="libq" placeholder="Search" value="${esc(q)}" autocomplete="off"></div>
-      <select id="lsort" class="sortsel" aria-label="Sort"><option value="name" ${lsort==='name'?'selected':''}>Sort: A to Z</option><option value="worked" ${lsort==='worked'?'selected':''}>Sort: Recently worked</option><option value="status" ${lsort==='status'?'selected':''}>Sort: Status</option></select></div>
+      <div class="menuwrap"><button class="iconbtn" data-act="menu" title="Tidy up" aria-label="Tidy up">${IC.sort}</button><div class="menu" hidden><button data-act="tidylib" data-v="name">A to Z, folders first</button><button data-act="tidylib" data-v="worked">Recently worked first</button><button data-act="tidylib" data-v="status">By status</button></div></div></div>
     <div id="libres">${libResults(f)}</div>`;
-  return{crumbs:f?crumbs:[['Home','#/']],body};
+  return{crumbs,body};
 }
 
 function libResults(f){
   const cur=f?f.id:'',s=q.trim().toLowerCase();
   const base=s?S.lib.filter(l=>(l.name+' '+l.note+' '+l.url+' '+(l.tags||'')+' '+(LST[l.status]||'')+' '+kindName(l)).toLowerCase().includes(s)):S.lib.filter(l=>l.parent===cur);
   const kinds=[...new Set(base.filter(l=>l.type==='file').map(kindOf))];
-  const stR=k=>k?Object.keys(LST).indexOf(k):99;
-  const items=(lkind?base.filter(l=>kindOf(l)===lkind):base).slice().sort((a,b)=>(b.pin?1:0)-(a.pin?1:0)||(a.type===b.type?0:a.type==='folder'?-1:1)||(lsort==='worked'?(b.worked||'').localeCompare(a.worked||''):lsort==='status'?stR(a.status)-stR(b.status):0)||a.name.localeCompare(b.name));
+  const items=lkind?base.filter(l=>kindOf(l)===lkind):base;
+  const manual=!s&&!lkind;
   const chips=base.length>=6&&kinds.length>=2?`<div class="fchips"><button class="fc ${lkind?'':'on'}" data-act="lkind" data-v="">All</button>${kinds.map(k=>`<button class="fc ${lkind===k?'on':''}" data-act="lkind" data-v="${k}">${KINDS[k][0]}</button>`).join('')}</div>`:'';
   const emptyArt=getDoodle('empty_lib');
   if(!items.length)return chips+`<div class="empty">${emptyArt}<span>${s?'Nothing matches.':'Empty here.'}</span></div>`;
@@ -1743,7 +1928,7 @@ function libResults(f){
     const tile=l.type==='folder'?`<a class="tile" href="#/lib/${l.id}" ${st}>${inner}</a>`
       :l.url?`<a class="tile" href="${esc(fixUrl(l.url))}" target="_blank" rel="noopener" ${st}>${inner}</a>`
       :`<div class="tile" style="--c:${kindColor(l)}">${inner}</div>`;
-    return`<div class="wrap">${tile}<div class="tools"><button class="ib" data-act="pin" data-id="${l.id}" title="${l.pin?'Unpin':'Pin'}">${l.pin?IC.starOn:IC.star}</button><button class="ib" data-act="editlib" data-id="${l.id}" title="Edit">${IC.pencil}</button></div></div>`}).join('')}</div>`;
+    return`<div class="wrap" ${manual?`data-dz="lib" data-did="${l.id}" ${l.type==='folder'?'data-folder="1"':''}`:''}>${tile}<div class="tools">${manual?GRIPH:''}<button class="ib" data-act="pin" data-id="${l.id}" title="${l.pin?'Unpin':'Pin'}">${l.pin?IC.starOn:IC.star}</button><button class="ib" data-act="editlib" data-id="${l.id}" title="Edit">${IC.pencil}</button></div></div>`}).join('')}</div>`;
 }
 
 /* ---------- modals & forms ---------- */
@@ -1888,188 +2073,245 @@ function themeGridHtml(cur){
     </button>`).join('')}</div>`;
 }
 
-/* ---------- Look & Feel Customizer Modal ---------- */
-function openLookModal(){
+/* ---------- Settings: one place for everything, one small page at a time ---------- */
+IC.gear=mk('<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>',16);
+IC.sort=mk('<path d="M4 7h16M7 12h10M10 17h4"/>',18);
+IC.chev=mk('<path d="M9 6l6 6-6 6"/>',18);
+IC.caret=mk('<path d="M6 9l6 6 6-6"/>',16);
+IC.reply=mk('<path d="M9 14L4 9l5-5"/><path d="M20 20v-7a4 4 0 0 0-4-4H4"/>',16);
+
+let setView='home',qTab='todo';
+const sOpt=(sc,key,opts)=>{
+  const cur=(sc==='look'?S.look:S.prefs)[key];
+  return`<div class="opt-grid" data-sc="${sc}" data-key="${key}">${opts.map(([k,l])=>`<button type="button" class="opt-btn ${String(cur)===String(k)?'on':''}" data-v="${k}">${l}</button>`).join('')}</div>`;
+};
+const bannerGrid=()=>{
+  const lk=S.look,th=(k,label,inner)=>`<button type="button" class="bthumb ${(lk.banner||'')===k?'on':''}" data-bp="${k}"><span class="bt">${inner}</span>${label}</button>`;
+  return`<div class="bgrid">${th('','Off','None')}${lk.bannerImg?th('upload','Your picture',`<img src="${esc(lk.bannerImg)}" alt="">`):''}${Object.keys(BANNER_ART).map(k=>th(k,BANNER_LABELS[k],bannerInner(k))).join('')}${Object.entries(BANNER_PRESETS).map(([k,v])=>th(k,v.label,bannerInner(k))).join('')}</div>`;
+};
+const DOODLE_OPTS=[['inkwell','Inkwell'],['botanical','Botanical'],['celestial','Celestial'],['cozy','Cozy'],['seaside','Seaside'],['mix','Mix'],['none','None']];
+const themeName=()=>{const k=document.documentElement.dataset.theme,t=THEMES.find(x=>x[0]===k);return t?t[1]:''};
+
+const SETV={
+  you:{title:'You',sum:()=>S.name||'Name and greeting',html:()=>`
+    <div class="fld"><label>Your name</label><input id="nm" value="${esc(S.name||'')}" placeholder="Shows in the home greeting" autocomplete="off"></div>
+    <div class="fld"><label>Greeting</label>${sOpt('pref','greeting',[['time','Time of day'],['cozy','Cozy nudges'],['minimal','Minimal']])}</div>`},
+  colour:{title:'Colours',sum:themeName,html:()=>themeGridHtml(document.documentElement.dataset.theme)},
+  art:{title:'Doodles & banner',sum:()=>{const d=DOODLE_OPTS.find(x=>x[0]===S.look.doodles);return d?d[1]:''},html:()=>`
+    <div class="fld"><label>Doodles</label>${sOpt('look','doodles',DOODLE_OPTS)}</div>
+    <div class="fld"><label>Size</label>${sOpt('look','dsize',[['small','Small'],['medium','Medium'],['large','Large']])}</div>
+    <details class="lkmore"><summary>More doodle options</summary>
+      <div class="fld"><label>Style</label>${sOpt('look','dstyle',[['colour','Full colour'],['line','Line art'],['soft','Soft']])}</div>
+      <div class="fld"><label>Show on</label>${sOpt('look','dwhere',[['all','Every page'],['headers','Headers and home'],['home','Home only']])}</div>
+      <div class="fld"><label>Movement</label>${sOpt('look','danim',[['still','Still'],['float','Gentle float']])}</div>
+      <div class="fld"><label>Your own picture on Home</label>
+        <div class="picrow"><span class="picpv">${S.look.homePic?`<img src="${esc(S.look.homePic)}" alt="">`:'None'}</span><button type="button" class="ghost sm" data-hpup>Upload picture</button>${S.look.homePic?'<button type="button" class="ghost sm" data-hpdel>Remove</button>':''}<input type="file" accept="image/*" id="hpfile" hidden></div>
+        <small>Replaces the doodle at the top of Home.</small></div>
+    </details>
+    <div class="fld" style="margin-top:14px"><label>Banner</label>${bannerGrid()}
+      <div class="picrow" style="margin-top:10px"><input id="banner-in" style="flex:1 1 200px;width:auto" value="${esc((BANNER_ART[S.look.banner]||BANNER_PRESETS[S.look.banner]||S.look.banner==='upload')?'':S.look.banner||'')}" placeholder="Or paste an image link" autocomplete="off"><button type="button" class="ghost sm" data-bupload>Upload picture</button><input type="file" accept="image/*" id="bfile" hidden></div></div>
+    <details class="lkmore"><summary>More banner options</summary>
+      <div class="fld"><label>Banner on</label>${sOpt('look','bannerWhere',[['home','Home only'],['all','Every page']])}</div>
+      <div class="fld"><label>Height</label>${sOpt('look','bannerH',[['slim','Slim'],['regular','Regular'],['tall','Tall']])}</div>
+      <div class="fld"><label>Look</label>${sOpt('look','bannerS',[['full','Full colour'],['soft','Soft'],['fade','Fading edge']])}</div>
+      <div class="fld"><label>Picture focus</label>${sOpt('look','bannerF',[['top','Top'],['middle','Middle'],['bottom','Bottom']])}</div>
+    </details>`},
+  type:{title:'Text & comfort',sum:()=>'Font, size, motion',html:()=>`
+    <div class="fld"><label>Text size</label>${sOpt('look','tsize',[['normal','Normal'],['large','Large'],['xl','Extra large']])}</div>
+    <div class="fld"><label>Motion</label>${sOpt('look','motion',[['full','Lively'],['calm','Calm']])}</div>
+    <div class="fld"><label>Font</label>${sOpt('look','font',[['grotesk','Playful'],['editorial','Editorial serif'],['mono','Cozy mono']])}</div>
+    <div class="fld"><label>Paper texture</label>${sOpt('look','bg',[['dots','Dots'],['grid','Grid'],['clean','Clean']])}</div>
+    <div class="fld"><label>Cards</label>${sOpt('look','style',[['brutal','Crisp'],['soft','Soft']])}</div>`},
+  stickers:{title:'Stickers',sum:()=>({surprise:'Surprise me',choose:'I choose',favourite:'Favourite',off:'Off'})[S.prefs.reward]||'',html:()=>`
+    <div class="fld"><label>When you finish something</label>${sOpt('pref','reward',[['surprise','Surprise me'],['choose','I choose'],['favourite','Favourite'],['off','Off']])}</div>
+    ${S.prefs.reward==='favourite'?`<div class="fld picrow"><span id="favpv">${S.prefs.fav?stk(S.prefs.fav,44):''}</span><button type="button" class="ghost sm" data-pickfav>Pick favourite</button></div>`:''}
+    ${(S.mySt||[]).length?`<div class="fld"><label>Pool</label>${sOpt('pref','pool',[['all','Built-in + mine'],['mine','Only mine']])}</div>`:''}
+    <small class="hint">Stickers stay in your <a href="#/stickers" data-go style="font-weight:700">sticker book</a> for good, even if you reopen or delete the to-do.</small>`},
+  quotes:{title:'Quotes',sum:()=>'Tick, shuffle, add your own',html:()=>{
+    const k=qTab,st=S.quotes[k],list=quoteList(k),off=new Set(st.off),nOn=list.filter(x=>!off.has(x.id)).length;
+    return`<div class="seg" style="margin-bottom:14px">${['todo','lib','idea'].map(x=>`<button type="button" class="${k===x?'on':''}" data-qt="${x}">${QLABEL[x]}</button>`).join('')}</div>
+    <span class="hint">${nOn>1?`One a day, shuffled between the ${nOn} ticked.`:'Tick more than one to shuffle between them every day.'}</span>
+    <div class="qtools"><button type="button" class="txtbtn" data-qall>Select all</button></div>
+    <div>${list.map(x=>`<div class="qline"><button type="button" class="tick ${off.has(x.id)?'':'on'}" role="checkbox" aria-checked="${!off.has(x.id)}" data-qtick="${x.id}" aria-label="Use this quote">${IC.check}</button><span class="qtxt">${esc(x.text)}</span>${x.own?`<button type="button" class="stepx" data-qdel="${x.id}" aria-label="Delete my quote">${IC.x}</button>`:''}</div>`).join('')}</div>
+    <div class="fld" style="margin-top:18px"><label>Add your own</label><div class="addrow" style="margin-bottom:6px"><input id="qin" maxlength="${QUOTE_LEN}" placeholder="Type a quote" autocomplete="off"><button type="button" class="primary sm" data-qadd>Add</button></div><small>${st.own.length} of ${QUOTE_MAX} of your own. Built-in ones can be unticked but not deleted.</small></div>`}},
+  todos:{title:'To-dos & timer',sum:()=>(S.prefs.timer||25)+' min timer',html:()=>{
+    const done=S.tasks.filter(t=>t.status==='done').length;
+    return`<div class="fld"><label>Default focus timer</label>${sOpt('pref','timer',[[15,'15 min'],[25,'25 min'],[45,'45 min']])}</div>
+    <div class="fld"><label>Completed to-dos</label>${sOpt('pref','cleanup',[['keep','Keep in Done'],['7days','Clear after 7 days']])}
+      ${done?`<div style="margin-top:10px"><button type="button" class="ghost sm" data-cleardone>Clear ${plural(done,'completed to-do')} now</button></div>`:''}</div>`}},
+  data:{title:'Backup & reset',sum:()=>'Saved in this browser',html:()=>`
+    <small class="hint" style="margin-bottom:12px">Everything is saved in this browser. Download a copy now and then.</small>
+    <div class="mrow" style="margin-top:0"><button type="button" class="primary sm" data-ex>Download backup</button><button type="button" class="ghost sm" data-im>Restore</button><input type="file" accept=".json" hidden id="fi"></div>
+    <div class="fld" style="margin-top:34px"><button type="button" class="ghost danger sm" data-rs>Reset everything</button></div>`}
+};
+
+function settings(view){
+  setView=view||'home';
   const ov=document.createElement('div');ov.className='ov';
-  const cur=document.documentElement.dataset.theme;
-  const lk=S.look;
-  const O=(key,opts)=>`<div class="opt-grid" data-lk="${key}">${opts.map(([k,l])=>`<button type="button" class="opt-btn ${lk[key]===k?'on':''}" data-v="${k}">${l}</button>`).join('')}</div>`;
-  const bthumb=(k,label,inner)=>`<button type="button" class="bthumb ${(lk.banner||'')===k?'on':''}" data-bp="${k}"><span class="bt">${inner}</span>${label}</button>`;
-  const bgrid=()=>`<div class="bgrid">${bthumb('','Off','None')}${lk.bannerImg?bthumb('upload','Your picture',`<img src="${esc(lk.bannerImg)}" alt="">`):''}${Object.keys(BANNER_ART).map(k=>bthumb(k,BANNER_LABELS[k],bannerInner(k))).join('')}${Object.entries(BANNER_PRESETS).map(([k,v])=>bthumb(k,v.label,bannerInner(k))).join('')}</div>`;
-  const panels={
-    colour:`<div class="fld"><label>Theme (${THEMES.length} palettes)</label><div id="th-wrap">${themeGridHtml(cur)}</div></div>`,
-    art:`<p class="lksub" style="margin-top:6px">Doodles</p>
-      <div class="fld">${O('doodles',[['inkwell','Inkwell & Quill'],['botanical','Botanical'],['celestial','Celestial'],['cozy','Cozy corner'],['seaside','Seaside'],['mix','Mix of all'],['none','None']])}</div>
-      <div class="fld"><label>Size</label>${O('dsize',[['small','Small'],['medium','Medium'],['large','Large']])}</div>
-      <details class="lkmore"><summary>Fine-tune doodles</summary>
-        <div class="fld"><label>Style</label>${O('dstyle',[['colour','Full colour'],['line','Line art'],['soft','Soft']])}</div>
-        <div class="fld"><label>Show on</label>${O('dwhere',[['all','Every page'],['headers','Headers and home'],['home','Home only']])}</div>
-        <div class="fld"><label>Movement</label>${O('danim',[['still','Still'],['float','Gentle float']])}</div>
-        <div class="fld"><label>Your own picture on Home</label>
-          <div class="picrow"><span class="picpv" id="hp-pv">${lk.homePic?`<img src="${esc(lk.homePic)}" alt="">`:'None'}</span><button type="button" class="ghost sm" data-hpup>Upload picture</button>${lk.homePic?'<button type="button" class="ghost sm" data-hpdel>Remove</button>':''}<input type="file" accept="image/*" id="hpfile" hidden></div>
-          <small>Replaces the doodle at the top of Home.</small></div>
-      </details>
-      <p class="lksub">Banner</p>
-      <div class="fld" id="bgwrap">${bgrid()}
-        <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap"><input id="banner-in" style="flex:1 1 200px" value="${esc((BANNER_ART[lk.banner]||BANNER_PRESETS[lk.banner]||lk.banner==='upload')?'':lk.banner||'')}" placeholder="Or paste an image link" autocomplete="off"><button type="button" class="ghost sm" data-bupload>Upload picture</button><input type="file" accept="image/*" id="bfile" hidden></div></div>
-      <details class="lkmore"><summary>Fine-tune banner</summary>
-        <div class="fld"><label>Banner on</label>${O('bannerWhere',[['home','Home only'],['all','Every page']])}</div>
-        <div class="fld"><label>Height</label>${O('bannerH',[['slim','Slim'],['regular','Regular'],['tall','Tall']])}</div>
-        <div class="fld"><label>Look</label>${O('bannerS',[['full','Full colour'],['soft','Soft'],['fade','Fading edge']])}</div>
-        <div class="fld"><label>Picture focus</label>${O('bannerF',[['top','Top'],['middle','Middle'],['bottom','Bottom']])}</div>
-      </details>`,
-    type:`<div class="fld"><label>Typography</label>${O('font',[['grotesk','Playful Grotesk'],['editorial','Editorial Serif'],['mono','Cozy Mono']])}</div>
-      <div class="fld"><label>Paper texture</label>${O('bg',[['dots','Polka dots'],['grid','Graph grid'],['clean','Clean paper']])}</div>
-      <div class="fld"><label>Cards</label>${O('style',[['brutal','Tactile Crisp'],['soft','Soft Rounded']])}</div>
-      <div class="fld"><label>Text size</label>${O('tsize',[['normal','Normal'],['large','Large'],['xl','Extra large']])}</div>
-      <div class="fld"><label>Motion</label>${O('motion',[['full','Lively'],['calm','Calm']])}</div>`
-  };
-  ov.innerHTML=`<div class="modal wide"><h2>Look &amp; feel</h2>
-    <div class="seg" id="lktabs" style="margin-bottom:6px">${[['colour','Colours'],['art','Doodles & banner'],['type','Type & comfort']].map(([k,l],i)=>`<button type="button" class="${i?'':'on'}" data-tab="${k}">${l}</button>`).join('')}</div>
-    ${Object.entries(panels).map(([k,h],i)=>`<div class="lkpanel" data-panel="${k}" ${i?'hidden':''}>${h}</div>`).join('')}
-    <div class="mrow"><span class="sp"></span><button type="button" class="primary" data-x>Done</button></div></div>`;
+  ov.innerHTML='<div class="modal wide settings" role="dialog" aria-label="Settings"><div class="sethead"></div><div class="setbody"></div></div>';
   document.body.appendChild(ov);
+  const head=ov.querySelector('.sethead'),body=ov.querySelector('.setbody');
   const onKey=e=>{if(e.key==='Escape')close()};
   const close=()=>{ov.remove();document.removeEventListener('keydown',onKey)};
   document.addEventListener('keydown',onKey);
   ov.onmousedown=e=>{if(e.target===ov)close()};
-  ov.querySelector('[data-x]').onclick=close;
-  ov.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{
-    ov.querySelectorAll('[data-tab]').forEach(x=>x.classList.toggle('on',x===b));
-    ov.querySelectorAll('[data-panel]').forEach(p=>p.hidden=p.dataset.panel!==b.dataset.tab);
+  const draw=reset=>{
+    const keep=!reset?[...body.querySelectorAll('details')].map(d=>d.open):[];
+    const v=SETV[setView];
+    head.innerHTML=(setView==='home'?'':`<button type="button" class="iconbtn" data-s="home" aria-label="Back to settings">${IC.back}</button>`)+`<h2>${setView==='home'?'Settings':v.title}</h2><button type="button" class="iconbtn" data-s="close" aria-label="Close">${IC.x}</button>`;
+    body.innerHTML=setView==='home'
+      ?Object.entries(SETV).map(([k,x])=>{const sm=x.sum();return`<button type="button" class="setrow" data-s="${k}"><span><b>${x.title}</b>${sm?`<small>${esc(sm)}</small>`:''}</span>${IC.chev}</button>`}).join('')
+      :v.html();
+    body.querySelectorAll('details').forEach((d,i)=>{if(keep[i])d.open=true});
+    if(reset)body.scrollTop=0;
+  };
+  draw(true);
+  const refreshAfterUpload=()=>setTimeout(()=>draw(),900);
+  ov.addEventListener('click',e=>{
+    const t=e.target,sv=t.closest('[data-s]');
+    if(sv){if(sv.dataset.s==='close')return close();setView=sv.dataset.s;return draw(true)}
+    const ob=t.closest('.opt-btn');
+    if(ob){
+      const g=ob.closest('[data-sc]'),key=g.dataset.key,tgt=g.dataset.sc==='look'?S.look:S.prefs;
+      tgt[key]=key==='timer'?Number(ob.dataset.v):ob.dataset.v;
+      g.querySelectorAll('.opt-btn').forEach(x=>x.classList.toggle('on',x===ob));
+      render();if(key==='reward')draw();return;
+    }
+    const th=t.closest('[data-th]');if(th){S.theme=th.dataset.th;render();return draw()}
+    const bp=t.closest('[data-bp]');
+    if(bp){S.look.banner=bp.dataset.bp;const bi=body.querySelector('#banner-in');if(bi)bi.value='';body.querySelectorAll('[data-bp]').forEach(x=>x.classList.toggle('on',x===bp));return render()}
+    if(t.closest('[data-hpup]'))return body.querySelector('#hpfile').click();
+    if(t.closest('[data-hpdel]')){S.look.homePic='';render();return draw()}
+    if(t.closest('[data-bupload]'))return body.querySelector('#bfile').click();
+    if(t.closest('[data-go]')){e.preventDefault();close();location.hash='#/stickers';return}
+    const pf=t.closest('[data-pickfav]');
+    if(pf)return openTray('Pick your favourite',id=>{S.prefs.fav=id;save();draw();toast('Favourite set')},null);
+    const qt=t.closest('[data-qt]');if(qt){qTab=qt.dataset.qt;return draw()}
+    if(t.closest('[data-qall]')){S.quotes[qTab].off=[];render();return draw()}
+    const tk=t.closest('[data-qtick]');
+    if(tk){
+      const id=tk.dataset.qtick,off=new Set(S.quotes[qTab].off);
+      if(off.has(id))off.delete(id);
+      else{if(quoteList(qTab).filter(x=>!off.has(x.id)).length<=1)return toast('Keep at least one ticked');off.add(id)}
+      S.quotes[qTab].off=[...off];render();return draw();
+    }
+    const qd=t.closest('[data-qdel]');
+    if(qd)return askConfirm('This quote of yours will be deleted.','Delete',()=>{
+      const st=S.quotes[qTab];st.own=st.own.filter(x=>x.id!==qd.dataset.qdel);st.off=st.off.filter(x=>x!==qd.dataset.qdel);render();draw()});
+    if(t.closest('[data-qadd]'))return addQuote();
+    const cd=t.closest('[data-cleardone]');
+    if(cd){const n=S.tasks.filter(x=>x.status==='done').length;return askConfirm(`Remove all ${plural(n,'completed to-do')}? Your stickers stay.`,'Clear',()=>{S.tasks=S.tasks.filter(x=>x.status!=='done');render();draw();toast('Completed to-dos cleared')})}
+    if(t.closest('[data-ex]')){
+      const a=document.createElement('a');
+      a.href=URL.createObjectURL(new Blob([JSON.stringify(S,null,2)],{type:'application/json'}));
+      a.download='inkwell-backup-'+todayStr()+'.json';a.click();return toast('Backup saved');
+    }
+    if(t.closest('[data-im]'))return body.querySelector('#fi').click();
+    if(t.closest('[data-rs]'))return askConfirm('Wipe all sites, to-dos, and library items and start fresh?','Reset',()=>{S=migrate(normalize(seed()));close();location.hash='#/';render();toast('Reset complete')});
   });
-  const bindThemes=()=>ov.querySelectorAll('[data-th]').forEach(b=>b.onclick=()=>{
-    S.theme=b.dataset.th;render();ov.querySelector('#th-wrap').innerHTML=themeGridHtml(S.theme);bindThemes();
+  const addQuote=()=>{
+    const inp=body.querySelector('#qin'),v=(inp.value||'').trim().slice(0,QUOTE_LEN),st=S.quotes[qTab];
+    if(!v)return;
+    if(st.own.length>=QUOTE_MAX)return toast(`That is the limit of ${QUOTE_MAX} of your own here`);
+    st.own.push({id:uid(),text:v});render();draw();body.querySelector('#qin').focus();
+  };
+  ov.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='qin'){e.preventDefault();addQuote()}});
+  ov.addEventListener('input',e=>{
+    if(e.target.id==='nm'){S.name=e.target.value.trim();render()}
+    if(e.target.id==='banner-in'){S.look.banner=e.target.value.trim();body.querySelectorAll('[data-bp]').forEach(x=>x.classList.toggle('on',x.dataset.bp===(S.look.banner||'')));render()}
   });
-  bindThemes();
-  ov.querySelectorAll('[data-lk]').forEach(grp=>{
-    const key=grp.dataset.lk;
-    grp.querySelectorAll('.opt-btn').forEach(btn=>btn.onclick=()=>{
-      S.look[key]=btn.dataset.v;
-      grp.querySelectorAll('.opt-btn').forEach(x=>x.classList.toggle('on',x===btn));
-      render();
-    });
+  ov.addEventListener('change',e=>{
+    const f=e.target.files&&e.target.files[0];
+    if(e.target.id==='hpfile'){uploadHomePic(f);refreshAfterUpload()}
+    else if(e.target.id==='bfile'){uploadBanner(f);refreshAfterUpload()}
+    else if(e.target.id==='fi'&&f){
+      const r=new FileReader();
+      r.onload=()=>{try{
+        const d=JSON.parse(r.result);if(!d.sites||!d.tasks||!d.lib)throw 0;
+        S=migrate(normalize(d));close();location.hash='#/';render();toast('Restored');
+      }catch(_){toast('That is not a valid Inkwell backup.')}};
+      r.readAsText(f);
+    }
   });
-  const bannerIn=ov.querySelector('#banner-in'),bw=ov.querySelector('#bgwrap');
-  const bindB=()=>bw.querySelectorAll('[data-bp]').forEach(btn=>btn.onclick=()=>{
-    S.look.banner=btn.dataset.bp;bannerIn.value='';
-    bw.querySelectorAll('[data-bp]').forEach(x=>x.classList.toggle('on',x===btn));render();
-  });
-  bindB();
-  bannerIn.oninput=()=>{S.look.banner=bannerIn.value.trim();bw.querySelectorAll('[data-bp]').forEach(x=>x.classList.toggle('on',x.dataset.bp===(S.look.banner||'')));render()};
-  const hpf=ov.querySelector('#hpfile');
-  ov.querySelector('[data-hpup]').onclick=()=>hpf.click();
-  hpf.onchange=()=>{uploadHomePic(hpf.files[0]);setTimeout(()=>{const pv=ov.querySelector('#hp-pv');if(pv&&S.look.homePic)pv.innerHTML=`<img src="${esc(S.look.homePic)}" alt="">`},900)};
-  const hpd=ov.querySelector('[data-hpdel]');
-  if(hpd)hpd.onclick=()=>{S.look.homePic='';render();ov.querySelector('#hp-pv').textContent='None';hpd.remove()};
-  const bf=ov.querySelector('#bfile');
-  ov.querySelector('[data-bupload]').onclick=()=>bf.click();
-  bf.onchange=()=>{uploadBanner(bf.files[0]);setTimeout(()=>{const g=bw.querySelector('.bgrid');if(g){g.outerHTML=bgrid();bindB()}},900)};
 }
 
-/* ---------- Settings Modal (Clean & Practical, No Theme Picker) ---------- */
-function settings(){
-  const ov=document.createElement('div');ov.className='ov';
-  const pr={...DEFAULT_PREFS,...(S.prefs||{})};
-  const doneCount=S.tasks.filter(t=>t.status==='done').length;
-  const greetOpts=[['time','Time of day'],['cozy','Cozy nudges'],['minimal','Minimal']];
-  const timerOpts=[[15,'15 min'],[25,'25 min'],[45,'45 min']];
-  const cleanOpts=[['keep','Keep in Done tab'],['7days','Auto-clear after 7 days']];
-
-  ov.innerHTML=`<div class="modal"><h2>Settings</h2>
-    <div class="fld">
-      <label>Your name</label>
-      <input id="nm" value="${esc(S.name||'')}" placeholder="Shows in the home greeting" autocomplete="off">
-    </div>
-    <div class="fld">
-      <label>Greeting style</label>
-      <div class="opt-grid" data-pref="greeting">
-        ${greetOpts.map(([k,l])=>`<button type="button" class="opt-btn ${pr.greeting===k?'on':''}" data-v="${k}">${l}</button>`).join('')}
-      </div>
-    </div>
-    <div class="fld">
-      <label>Default focus timer</label>
-      <div class="opt-grid" data-pref="timer">
-        ${timerOpts.map(([k,l])=>`<button type="button" class="opt-btn ${Number(pr.timer)===k?'on':''}" data-v="${k}">${l}</button>`).join('')}
-      </div>
-    </div>
-    <div class="fld">
-      <label>Stickers</label>
-      <div class="opt-grid" data-pref="reward">
-        ${[['surprise','Surprise me'],['choose','I choose'],['favourite','Favourite'],['off','Off']].map(([k,l])=>`<button type="button" class="opt-btn ${pr.reward===k?'on':''}" data-v="${k}">${l}</button>`).join('')}
-      </div>
-      <div id="favrow" style="margin-top:10px;display:flex;gap:12px;align-items:center" ${pr.reward==='favourite'?'':'hidden'}><span id="favpv">${pr.fav?stk(pr.fav,44):''}</span><button type="button" class="ghost sm" data-pickfav>Pick favourite</button></div>
-      ${(S.mySt||[]).length?`<div class="opt-grid" data-pref="pool" style="margin-top:10px">${[['all','Built-in + mine'],['mine','Only mine']].map(([k,l])=>`<button type="button" class="opt-btn ${pr.pool===k?'on':''}" data-v="${k}">${l}</button>`).join('')}</div>`:''}
-    </div>
-    <div class="fld">
-      <label>Completed to-dos</label>
-      <div class="opt-grid" data-pref="cleanup">
-        ${cleanOpts.map(([k,l])=>`<button type="button" class="opt-btn ${pr.cleanup===k?'on':''}" data-v="${k}">${l}</button>`).join('')}
-      </div>
-      ${doneCount?`<div style="margin-top:10px"><button type="button" class="ghost sm" data-cleardone>Clear ${plural(doneCount,'completed to-do')} now</button></div>`:''}
-      <small style="margin-top:10px">Stickers stay in your <a href="#/stickers" data-go-stickers style="font-weight:700">sticker book</a> even after completed to-dos are cleared.</small>
-    </div>
-    <div class="fld"><label>Backup &amp; restore</label><small style="margin:0 0 12px">Saved in this browser. Download a copy now and then for safety.</small>
-      <div class="mrow" style="margin-top:0"><button type="button" class="primary sm" data-ex>Download backup</button><button type="button" class="ghost sm" data-im>Restore</button><input type="file" accept=".json" hidden id="fi"></div></div>
-    <div class="mrow"><button type="button" class="ghost danger sm" data-rs>Reset everything</button><span class="sp"></span><button type="button" class="ghost" data-x>Close</button></div></div>`;
-  document.body.appendChild(ov);
-
-  const onKey=e=>{if(e.key==='Escape')close()};
-  const close=()=>{ov.remove();document.removeEventListener('keydown',onKey)};
-  document.addEventListener('keydown',onKey);
-  ov.onmousedown=e=>{if(e.target===ov)close()};
-  ov.querySelector('[data-x]').onclick=close;
-  ov.querySelector('#nm').onchange=e=>{S.name=e.target.value.trim();render()};
-  const goSt=ov.querySelector('[data-go-stickers]');
-  if(goSt)goSt.onclick=e=>{e.preventDefault();close();location.hash='#/stickers'};
-  ov.querySelectorAll('[data-pref="reward"] .opt-btn').forEach(b=>b.addEventListener('click',()=>{ov.querySelector('#favrow').hidden=S.prefs.reward!=='favourite'}));
-  const pf=ov.querySelector('[data-pickfav]');
-  if(pf)pf.onclick=()=>openTray('Pick your favourite',id=>{S.prefs.fav=id;save();ov.querySelector('#favpv').innerHTML=stk(id,44);toast('Favourite set')},null);
-
-  ov.querySelectorAll('[data-pref]').forEach(grp=>{
-    const key=grp.dataset.pref;
-    grp.querySelectorAll('.opt-btn').forEach(btn=>{
-      btn.onclick=()=>{
-        S.prefs[key]=key==='timer'?Number(btn.dataset.v):btn.dataset.v;
-        grp.querySelectorAll('.opt-btn').forEach(x=>x.classList.toggle('on',x===btn));
-        render();
-      };
+/* ---------- one-time upgrades for saved data ---------- */
+function migrate(d){
+  d.book=(d.book||[]).map(b=>b.k?b:{...b,k:'done'});
+  if(!d.quotes){
+    d.quotes={};
+    ['todo','lib','idea'].forEach(k=>{
+      const v=d.prefs.q[k],ids=QUOTES[k].map((_,i)=>'b'+i);
+      let own=[],off=[];
+      if(v==='custom'&&(d.prefs.qc[k]||'').trim()){own=[{id:uid(),text:d.prefs.qc[k].trim()}];off=ids}
+      else if(v!=='shuffle'&&v!=='custom')off=ids.filter((_,i)=>i!==(+v||0));
+      d.quotes[k]={own,off};
     });
-  });
-
-  const cdBtn=ov.querySelector('[data-cleardone]');
-  if(cdBtn)cdBtn.onclick=()=>{
-    askConfirm(`Remove all ${plural(doneCount,'completed to-do')}?`,'Clear',()=>{
-      S.tasks=S.tasks.filter(t=>t.status!=='done');
-      cdBtn.remove();
-      render();
-      toast('Completed to-dos cleared');
-    });
-  };
-
-  ov.querySelector('[data-ex]').onclick=()=>{
-    const a=document.createElement('a');
-    a.href=URL.createObjectURL(new Blob([JSON.stringify(S,null,2)],{type:'application/json'}));
-    a.download='inkwell-backup-'+todayStr()+'.json';a.click();toast('Backup saved');
-  };
-  const fi=ov.querySelector('#fi');ov.querySelector('[data-im]').onclick=()=>fi.click();
-  fi.onchange=()=>{
-    const r=new FileReader();
-    r.onload=()=>{
-      try{
-        const d=JSON.parse(r.result);
-        if(!d.sites||!d.tasks||!d.lib)throw 0;
-        S=normalize(d);close();location.hash='#/';render();toast('Restored');
-      }catch(e){toast('That is not a valid Inkwell backup.')}
-    };
-    if(fi.files[0])r.readAsText(fi.files[0]);
-  };
-  ov.querySelector('[data-rs]').onclick=()=>{
-    askConfirm('Wipe all sites, to-dos, and library items and start fresh?','Reset',()=>{
-      S=normalize(seed());close();location.hash='#/';render();toast('Reset complete');
-    });
-  };
+  }
+  for(const k of ['todo','lib','idea']){const x=d.quotes[k]=d.quotes[k]||{own:[],off:[]};x.own=x.own||[];x.off=x.off||[]}
+  if(!d.order2){
+    /* order is now always yours (drag to change). Keep what you were seeing by baking the old sort into the saved order once. */
+    d.order2=1;
+    const ls=d.prefs.lsort||'name',stR=k=>k?Object.keys(LST).indexOf(k):99;
+    if(ls!=='mine')d.lib.sort((a,b)=>(b.pin?1:0)-(a.pin?1:0)||(a.type===b.type?0:a.type==='folder'?-1:1)||(ls==='worked'?(b.worked||'').localeCompare(a.worked||''):ls==='status'?stR(a.status)-stR(b.status):0)||a.name.localeCompare(b.name));
+    if(d.prefs.tsort!=='mine')d.tasks.sort((a,b)=>(a.due||'9999').localeCompare(b.due||'9999'));
+  }
+  return d;
 }
+
+/* ---------- custom controls: the browser's own selects replaced so everything matches the vibe ---------- */
+let ddOpen=null;
+function closeDD(){
+  if(!ddOpen)return;
+  const o=ddOpen;ddOpen=null;
+  o.pop.remove();o.btn.setAttribute('aria-expanded','false');
+  document.removeEventListener('keydown',o.key,true);document.removeEventListener('pointerdown',o.out,true);
+  document.removeEventListener('scroll',o.scr,true);window.removeEventListener('resize',closeDD);
+}
+function openDD(sel,btn,sync){
+  closeDD();
+  const pop=document.createElement('div');pop.className='ddpop';pop.setAttribute('role','listbox');
+  pop.innerHTML=[...sel.options].map((o,i)=>{
+    const d=(o.textContent.match(/^ */)||[''])[0].length;
+    return`<button type="button" class="ddopt ${i===sel.selectedIndex?'on':''}" role="option" data-i="${i}" style="padding-left:${12+d*14}px"><span>${esc(o.textContent.trim())}</span>${i===sel.selectedIndex?IC.check:''}</button>`}).join('');
+  document.body.appendChild(pop);
+  const r=btn.getBoundingClientRect(),below=innerHeight-r.bottom-12,above=r.top-12;
+  pop.style.minWidth=r.width+'px';
+  pop.style.left=Math.max(8,Math.min(r.left,innerWidth-pop.offsetWidth-8))+'px';
+  if(below<180&&above>below){pop.style.maxHeight=Math.min(300,above)+'px';pop.style.bottom=(innerHeight-r.top+6)+'px'}
+  else{pop.style.maxHeight=Math.min(300,below)+'px';pop.style.top=(r.bottom+6)+'px'}
+  btn.setAttribute('aria-expanded','true');
+  const items=[...pop.querySelectorAll('.ddopt')];
+  const focusAt=i=>items[Math.max(0,Math.min(items.length-1,i))].focus({preventScroll:true});
+  const pick=i=>{sel.selectedIndex=i;sel.dispatchEvent(new Event('change',{bubbles:true}));sync();closeDD();btn.focus()};
+  pop.onclick=e=>{const b=e.target.closest('.ddopt');if(b)pick(+b.dataset.i)};
+  const key=e=>{
+    if(e.key==='Escape'){e.preventDefault();e.stopPropagation();closeDD();btn.focus()}
+    else if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();const i=items.indexOf(document.activeElement);focusAt(i<0?sel.selectedIndex:i+(e.key==='ArrowDown'?1:-1))}
+    else if(e.key==='Tab')closeDD();
+  };
+  const out=e=>{if(!pop.contains(e.target)&&!btn.contains(e.target))closeDD()};
+  const t0=Date.now(),scr=e=>{if(Date.now()-t0>250&&!pop.contains(e.target))closeDD()};
+  document.addEventListener('keydown',key,true);document.addEventListener('pointerdown',out,true);
+  document.addEventListener('scroll',scr,true);window.addEventListener('resize',closeDD);
+  ddOpen={pop,btn,key,out,scr};
+  focusAt(sel.selectedIndex);
+}
+function enhanceSelect(sel){
+  if(sel.dataset.enh)return;sel.dataset.enh='1';
+  const btn=document.createElement('button');btn.type='button';btn.className='dd';
+  btn.setAttribute('aria-haspopup','listbox');btn.setAttribute('aria-expanded','false');
+  if(sel.style.maxWidth)btn.style.maxWidth=sel.style.maxWidth;
+  const sync=()=>{const o=sel.options[sel.selectedIndex];btn.innerHTML=`<span>${esc(o?o.textContent.trim():'')}</span>${IC.caret}`};
+  sync();sel.hidden=true;sel.after(btn);
+  btn.onclick=()=>ddOpen&&ddOpen.btn===btn?closeDD():openDD(sel,btn,sync);
+  btn.onkeydown=e=>{if(e.key==='ArrowDown'&&!ddOpen){e.preventDefault();openDD(sel,btn,sync)}};
+}
+new MutationObserver(ms=>ms.forEach(m=>m.addedNodes.forEach(n=>{
+  if(n.nodeType!==1)return;
+  if(n.matches('select'))enhanceSelect(n);
+  n.querySelectorAll('select').forEach(enhanceSelect);
+}))).observe(document.body,{childList:true,subtree:true});
 
 /* ---------- events ---------- */
 function quickAdd(){
@@ -2107,7 +2349,6 @@ app.addEventListener('click',e=>{
   const a=el.dataset.act,r=parse();
   const task=()=>S.tasks.find(t=>t.id===(el.dataset.id||r[3]));
   switch(a){
-    case 'look':return openLookModal();
     case 'settings':return settings();
     case 'addsite':return siteForm();
     case 'editsite':return siteForm(site(el.dataset.id));
@@ -2122,22 +2363,35 @@ app.addEventListener('click',e=>{
     case 'ideaadd':return addIdea();
     case 'ideaopen':return ideaModal(S.ideas.find(i=>i.id===el.dataset.id));
     case 'ideafilter':ideaFilter=el.dataset.v;return render();
+    case 'tidytasks':
+      tidy(S.tasks,t=>t.siteId===r[1]&&t.catId===r[2],(x,y)=>(x.due||'9999').localeCompare(y.due||'9999'));
+      toast('Sorted by due date');return render();
+    case 'tidylib':{
+      const cur=r[0]==='lib'&&r[1]?r[1]:'',m=el.dataset.v,stR=k=>k?Object.keys(LST).indexOf(k):99;
+      tidy(S.lib,l=>l.parent===cur,(x,y)=>(x.type===y.type?0:x.type==='folder'?-1:1)||(m==='worked'?(y.worked||'').localeCompare(x.worked||''):m==='status'?stR(x.status)-stR(y.status):0)||x.name.localeCompare(y.name));
+      toast('Tidied');return render()}
     case 'steptoggle':{const t=task();if(!t)return;const x=(t.steps||[]).find(y=>y.id===el.dataset.sid);if(x)x.done=!x.done;return render()}
     case 'stepdel':{const t=task();if(!t)return;t.steps=(t.steps||[]).filter(y=>y.id!==el.dataset.sid);return render()}
     case 'timer':{const t=task();if(!t)return;startTimer(+el.dataset.v,t.text);return toast('Timer started')}
     case 'toggle':{const t=task();if(!t)return;
       const row=el.closest('.row'),on=t.status!=='done';setDone(t,on,el);
       if(on){el.classList.add('on');if(row)row.classList.add('fade');setTimeout(render,900)}else render();return}
+    case 'reply':{const t=task();if(!t)return;
+      const row=el.closest('.row');if(row&&row.classList.contains('fade'))return;
+      replyTo(t,el);if(row)row.classList.add('fade');return}
+    case 'myturn':{const t=task();if(!t)return;t.status='todo';return render()}
+    case 'logdel':{const t=task();if(!t)return;t.log=(t.log||[]).filter(x=>x.id!==el.dataset.lid);return render()}
+    case 'loop':{const t=task();if(!t)return;t.loop=!isLoop(t);return render()}
     case 'status':{const t=task();if(!t)return;const nv=el.dataset.v,was=t.status;
       if(nv==='done'&&was!=='done')finishTask(t,el);
-      else{if(was==='done'&&nv!=='done')unlog(t);t.status=nv;t.doneAt=nv==='done'?(t.doneAt||Date.now()):0}
+      else{if(was==='done'&&nv!=='done')delete t.sticker;t.status=nv;t.doneAt=nv==='done'?(t.doneAt||Date.now()):0}
       return render()}
     case 'finish':{const t=task();if(!t)return;const on=t.status!=='done';setDone(t,on,el);
       if(on)setTimeout(()=>{location.hash=`#/quests/${t.siteId}/${t.catId}`},1000);else render();return}
     case 'upsticker':{const f=document.getElementById('stfile');if(f)f.click();return}
     case 'rmst':return askConfirm('This sticker will be removed from your own stash. Stickers already earned with it stay in the book as a stand-in.','Remove',()=>{S.mySt=(S.mySt||[]).filter(u=>u.id!==el.dataset.id);render()});
     case 'shuffle':peek=[];return render();
-    case 'restick':{const t=task(),r=el.getBoundingClientRect();return openTray('Pick a different sticker',id=>{t.sticker=id;logBook(t);slap(r,id);render()},null)}
+    case 'restick':{const t=task(),rc=el.getBoundingClientRect();return openTray('Pick a different sticker',id=>{swapSticker(t,id);slap(rc,id);render()},null)}
     case 'deltask':{
       askConfirm('Delete this to-do?','Delete',()=>{
         const t=task();S.tasks=S.tasks.filter(x=>x.id!==t.id);location.hash=`#/quests/${t.siteId}/${t.catId}`;
@@ -2148,6 +2402,15 @@ app.addEventListener('click',e=>{
 });
 
 app.addEventListener('keydown',e=>{
+  const g=e.target.closest&&e.target.closest('[data-grip]');
+  if(g&&['ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(e.key)){
+    e.preventDefault();
+    const host=g.closest('[data-dz]'),kind=host.dataset.dz,id=host.dataset.did;
+    const sibs=[...document.querySelectorAll(`[data-dz="${kind}"]`)],i=sibs.indexOf(host);
+    const back=e.key==='ArrowUp'||e.key==='ArrowLeft',n=sibs[i+(back?-1:1)],list=listFor(kind);
+    if(n&&list){moveIn(list,id,n.dataset.did,!back);refocus=`[data-did="${id}"] [data-grip]`;render()}
+    return;
+  }
   if(e.key==='Enter'&&e.target.id==='qa')quickAdd();
   if(e.key==='Enter'&&e.target.id==='ideain')addIdea();
   if(e.key==='Enter'&&e.target.id==='stepin')addStep();
@@ -2157,7 +2420,6 @@ app.addEventListener('input',e=>{
 });
 app.addEventListener('change',e=>{
   if(e.target.id==='stfile'){addStickers(e.target.files);return}
-  if(e.target.id==='lsort'){lsort=e.target.value;document.getElementById('libres').innerHTML=libResults(curFolder());return}
   const f=e.target.dataset.f;if(!f)return;
   const box=e.target.closest('[data-id]'),t=S.tasks.find(x=>x.id===box.dataset.id);if(!t)return;
   t[f]=e.target.value;
@@ -2168,6 +2430,98 @@ app.addEventListener('change',e=>{
   if(f==='libId'||f==='url'||f==='leftUrl')render();
 });
 
+/* ---------- drag to reorder: tasks, steps, sites, sections, library files and folders, ideas ----------
+   Pointer based, so mouse, pen and touch all work. Drop a library item on a folder to move it inside,
+   or on a breadcrumb at the top to move it up. Keyboard: focus a handle and use the arrow keys. */
+const GRIDK=new Set(['lib','site','cat','idea']);
+let dr=null;
+function listFor(kind){
+  const r=parse();
+  switch(kind){
+    case 'task':return S.tasks;
+    case 'lib':return S.lib;
+    case 'site':return S.sites;
+    case 'cat':{const s=site(r[1]);return s?s.cats:null}
+    case 'step':{const t=S.tasks.find(x=>x.id===r[3]);return t?(t.steps=t.steps||[]):null}
+    case 'idea':return S.ideas;
+  }
+  return null;
+}
+function dzClear(){document.querySelectorAll('.dz-before,.dz-after,.dz-into,.dropt').forEach(n=>n.classList.remove('dz-before','dz-after','dz-into','dropt'))}
+function dzTarget(){
+  if(!dr||!dr.on)return;
+  dzClear();dr.t=null;dr.crumb=undefined;dr.into=false;
+  if(dr.kind==='lib'){
+    const c=document.elementsFromPoint(dr.x,dr.y).map(n=>n.closest&&n.closest('[data-df]')).find(Boolean);
+    if(c&&c.dataset.df!==dr.id&&!ancestry(c.dataset.df).some(a=>a.id===dr.id)){dr.crumb=c.dataset.df;c.classList.add('dropt');return}
+  }
+  let best=null,bd=1e9;
+  document.querySelectorAll(`[data-dz="${dr.kind}"]`).forEach(n=>{
+    if(n===dr.host)return;
+    const b=n.getBoundingClientRect(),dx=Math.max(b.left-dr.x,0,dr.x-b.right),dy=Math.max(b.top-dr.y,0,dr.y-b.bottom),d=Math.hypot(dx,dy);
+    if(d<bd){bd=d;best=n}
+  });
+  if(!best||bd>90)return;
+  const b=best.getBoundingClientRect();
+  dr.t=best;dr.after=GRIDK.has(dr.kind)?dr.x>b.left+b.width/2:dr.y>b.top+b.height/2;
+  if(dr.kind==='lib'&&best.dataset.folder&&bd===0){
+    const fx=(dr.x-b.left)/b.width,fy=(dr.y-b.top)/b.height;
+    if(fx>.28&&fx<.72&&fy>.2&&fy<.8&&!ancestry(best.dataset.did).some(a=>a.id===dr.id)){dr.into=true;best.classList.add('dz-into');return}
+  }
+  best.classList.add(dr.after?'dz-after':'dz-before');
+}
+function dragBegin(){
+  const b=dr.host.getBoundingClientRect();
+  dr.on=true;dr.ox=dr.x0-b.left;dr.oy=dr.y0-b.top;
+  const gh=dr.host.cloneNode(true);
+  gh.removeAttribute('data-dz');gh.classList.add('ghost-drag');
+  gh.style.width=b.width+'px';gh.style.height=b.height+'px';
+  document.body.appendChild(gh);dr.ghost=gh;
+  dr.host.classList.add('dragging');document.body.classList.add('is-dragging');
+  dr.timer=setInterval(()=>{
+    if(!dr)return;
+    if(dr.y<70)scrollBy(0,-16);else if(dr.y>innerHeight-70)scrollBy(0,16);
+    dzTarget();
+  },30);
+}
+function dragEnd(commit){
+  if(!dr)return;
+  const d=dr;dr=null;
+  try{d.g.releasePointerCapture(d.pid)}catch(_){}
+  if(!d.on)return;
+  clearInterval(d.timer);d.ghost.remove();d.host.classList.remove('dragging');document.body.classList.remove('is-dragging');dzClear();
+  if(!commit)return;
+  if(d.crumb!==undefined&&d.kind==='lib'){
+    const l=libItem(d.id);
+    if(l){l.parent=d.crumb;toast('Moved to '+(d.crumb?libItem(d.crumb).name:'Library'))}
+    return render();
+  }
+  const list=listFor(d.kind);
+  if(!d.t||!list)return;
+  const tid=d.t.dataset.did;
+  if(d.into){const l=libItem(d.id);l.parent=tid;toast('Moved into '+libItem(tid).name)}
+  else moveIn(list,d.id,tid,d.after);
+  render();
+}
+app.addEventListener('pointerdown',e=>{
+  const g=e.target.closest('[data-grip]');
+  if(!g||(e.pointerType==='mouse'&&e.button!==0))return;
+  const host=g.closest('[data-dz]');if(!host)return;
+  dr={kind:host.dataset.dz,id:host.dataset.did,host,g,x:e.clientX,y:e.clientY,x0:e.clientX,y0:e.clientY,on:false,pid:e.pointerId};
+  try{g.setPointerCapture(e.pointerId)}catch(_){}
+  e.preventDefault();
+});
+window.addEventListener('pointermove',e=>{
+  if(!dr||e.pointerId!==dr.pid)return;
+  dr.x=e.clientX;dr.y=e.clientY;
+  if(!dr.on){if(Math.hypot(dr.x-dr.x0,dr.y-dr.y0)<6)return;dragBegin()}
+  dr.ghost.style.left=(dr.x-dr.ox)+'px';dr.ghost.style.top=(dr.y-dr.oy)+'px';
+  dzTarget();
+});
+window.addEventListener('pointerup',e=>{if(dr&&e.pointerId===dr.pid)dragEnd(true)});
+window.addEventListener('pointercancel',e=>{if(dr&&e.pointerId===dr.pid)dragEnd(false)});
+
+S=migrate(S);
 render();
 </script>
 </body>
